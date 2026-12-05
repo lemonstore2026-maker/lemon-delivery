@@ -157,6 +157,8 @@ tr:last-child td{border:0}
 .map-head b{color:var(--lemon-500);font-size:19px}
 .map-close{background:transparent;border:0;color:var(--cream);font-size:26px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
 #leafletMap{height:52vh;min-height:280px;width:100%;background:var(--neutral-100)}
+.lemon-pin-icon{background:transparent;border:0}
+.lemon-pin-icon svg{display:block;filter:drop-shadow(0 2px 3px rgba(32,33,36,.35))}
 .map-foot{padding:12px 16px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .map-status{flex:1 1 100%;margin:0;font-size:15px;color:var(--muted);min-height:26px}
 .map-foot .btn{flex:1 1 130px}
@@ -1023,7 +1025,7 @@ function renderAdminDash(){
   }
 }
 
-/* ---------- Interactive map picker (Leaflet + OpenStreetMap, lazy-loaded on first open) ---------- */
+/* ---------- Interactive map picker (Leaflet + CartoDB light_all tiles, lazy-loaded on first open) ---------- */
 var MAP_DEFAULT = { lat: 30.6703, lng: 31.5895 }; /* مركز ههيا / صبيح */
 var orderLoc = null;   /* {lat, lng} chosen on the map for the delivery address */
 var driverLoc = null;  /* {lat, lng} chosen on the map for the driver location */
@@ -1047,10 +1049,21 @@ function loadLeaflet(){
   return leafletReady;
 }
 function mapStatus(msg){ $("mapStatus").textContent = msg || ""; }
+var pinIcon = null;
+function getPinIcon(){
+  if (pinIcon) return pinIcon;
+  pinIcon = L.divIcon({
+    className: "lemon-pin-icon",
+    html: '<svg width="36" height="44" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 1C9.16 1 2 8.16 2 17c0 11.25 16 26 16 26s16-14.75 16-26C34 8.16 26.84 1 18 1z" fill="#F5D928" stroke="#202124" stroke-width="2"/><circle cx="18" cy="17" r="7" fill="#202124"/></svg>',
+    iconSize: [36, 44],
+    iconAnchor: [18, 44]
+  });
+  return pinIcon;
+}
 function setPending(lat, lng, zoom){
   var ll = L.latLng(lat, lng);
   if (!lMarker){
-    lMarker = L.marker(ll, { draggable: true }).addTo(lMap);
+    lMarker = L.marker(ll, { draggable: true, icon: getPinIcon() }).addTo(lMap);
   } else {
     lMarker.setLatLng(ll);
   }
@@ -1066,9 +1079,10 @@ function openMap(target){
     var saved = target === "order" ? orderLoc : driverLoc;
     if (!lMap){
       lMap = L.map("leafletMap").setView([MAP_DEFAULT.lat, MAP_DEFAULT.lng], 13);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        maxZoom: 20,
+        subdomains: "abcd",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
       }).addTo(lMap);
       lMap.on("click", function(e){ setPending(e.latlng.lat, e.latlng.lng); });
     }
