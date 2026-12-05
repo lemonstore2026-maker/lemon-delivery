@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgICAgIAogICAgICAKICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iI0Y1RDkyOCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNSw4Mykgc2NhbGUoMi4yNSkiPgogICAgPHBhdGggZD0iTTY3IDE4IEM0MyAxOCAyNyAzNiAyNyA1OCBDMjcgODIgNTEgMTA4IDY3IDEyOCBDODMgMTA4IDEwNyA4MiAxMDcgNTggQzEwNyAzNiA5MSAxOCA2NyAxOFoiCiAgICAgICAgICBmaWxsPSIjMjAyMTI0Ii8+CiAgICA8cGF0aCBkPSJNNjcgNDIgQzU1IDM0IDQzIDQ0IDQzIDYwIEM0MyA3NSA1NCA4OCA2NyA5NCBDODAgODggOTEgNzUgOTEgNjAgQzkxIDQ0IDc5IDM0IDY3IDQyWiIKICAgICAgICAgIGZpbGw9IiNGNUQ5MjgiLz4KICAgIDxwYXRoIGQ9Ik02OSAxOSBDNzMgNSA5MSAxIDEwNCA3IEM5OSAyMSA4NSAyOSA2OSAxOVoiIGZpbGw9IiM3NkI5NDciLz4KICAgIDxwYXRoIGQ9Ik03MiAxOSBMOTYgOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNEI5QjMyIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8L2c+CgogICAgPC9zdmc+">
+<meta name="theme-color" content="#202124" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+<title>ليمون دليفري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* LEMON v5 palette */
+  --lemon-100:#FDF8D8; --lemon-200:#FBF1B2; --lemon-500:#F5D928; --lemon-600:#DBC328;
+  --green-100:#E6F2DE; --green-500:#76B947; --green-600:#6AA442; --green-800:#486734;
+  --neutral-100:#E9E5D6; --neutral-300:#B3B1A7; --neutral-600:#5E5E5B;
+  --charcoal:#202124; --cream:#FFFBEA; --surface:#FFFFFF;
+  --bg:var(--cream); --ink:var(--charcoal); --line:var(--neutral-100); --field-line:var(--neutral-300); --muted:var(--neutral-600);
+  --danger:#B3261E;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Inter",system-ui,Tahoma,sans-serif;font-size:17px;line-height:1.8}
+[dir="ltr"]{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button{min-height:44px}
+:focus-visible{outline:3px solid var(--charcoal);outline-offset:2px}
+
+/* ===== Header ===== */
+header.site{background:var(--charcoal);color:var(--cream);padding:14px 0}
+header.site .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.site .brand{display:flex;align-items:center;gap:12px}
+header.site .brand b{font-size:26px;font-weight:700;line-height:1.15;color:var(--lemon-500)}
+header.site .brand small{display:block;font-size:14px;font-weight:600;color:var(--cream)}
+nav.main{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.main .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.main .wrap::-webkit-scrollbar{display:none}
+nav.main button{background:transparent;border:0;color:var(--ink);font-weight:700;font-size:16px;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:40px}
+nav.main button[aria-current="page"]{background:var(--lemon-500);color:var(--charcoal)}
+@media(max-width:640px){nav.main .wrap{flex-wrap:wrap;overflow-x:visible}}
+
+/* ===== Hero ===== */
+.hero{background:var(--charcoal);color:var(--cream);padding:40px 0 44px}
+.hero .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero .txt{flex:1 1 320px}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,5.4vw,44px);font-weight:700;line-height:1.35}
+.hero p{margin:0 0 22px;color:var(--neutral-300);font-size:18px;max-width:520px}
+.hero .art{flex:0 0 auto;margin-inline-start:auto;line-height:0}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 26px;font-size:18px;font-weight:700;cursor:pointer;text-decoration:none;min-height:52px}
+.btn-lime{background:var(--lemon-500);color:var(--charcoal)}
+.btn-lime:hover{background:var(--lemon-600)}
+.btn-white{background:var(--cream);color:var(--charcoal)}
+.btn-blue{background:var(--lemon-500);color:var(--charcoal)}
+.btn-blue:hover{background:var(--lemon-600)}
+.btn-navy{background:var(--charcoal);color:var(--lemon-500)}
+.hero .btn-navy{border:2px solid var(--lemon-500)}
+.btn-wa{background:var(--green-500);color:var(--charcoal);font-size:19px;width:100%}
+.btn-wa:hover{background:var(--green-600)}
+.btn-ghost{background:var(--surface);color:var(--charcoal);border:2px solid var(--charcoal)}
+.btn-sm{min-height:44px;padding:8px 18px;font-size:16px;border-radius:10px}
+
+/* ===== Sections & cards ===== */
+main{padding:28px 0 10px}
+section.block{margin:0 0 34px}
+h2.sec{font-size:26px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.card.soft{background:var(--lemon-100);border-color:var(--lemon-200)}
+.note{font-size:15px;color:var(--muted)}
+.badge{display:inline-block;background:var(--lemon-500);color:var(--charcoal);font-weight:700;padding:2px 14px;border-radius:999px;font-size:14px}
+.badge.blue{background:var(--charcoal);color:var(--lemon-500)}
+.badge.soft{background:var(--lemon-100);color:var(--charcoal)}
+
+/* steps */
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:14px 58px 14px 0;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border:0}
+ol.steps li::before{content:counter(s);position:absolute;right:0;top:14px;width:40px;height:40px;border-radius:50%;background:var(--lemon-500);color:var(--charcoal);font-weight:700;display:grid;place-items:center;font-size:18px}
+ol.steps b{color:var(--ink)}
+
+/* ===== Forms ===== */
+.field{margin:0 0 16px}
+.field label{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
+.field .req{color:var(--danger);font-weight:700}
+.field input[type="text"],.field input[type="tel"],.field input[type="time"],.field input[type="password"],.field select,.field textarea{
+  width:100%;border:2px solid var(--field-line);border-radius:10px;padding:10px 14px;font-size:17px;background:var(--surface);color:var(--ink);min-height:48px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--charcoal);outline:none}
+.field input[type="file"]{width:100%;border:2px solid var(--field-line);border-radius:10px;padding:10px 14px;font-size:16px;background:var(--surface);color:var(--ink);min-height:48px}
+.license-preview{margin-top:10px}
+.license-preview img{max-width:160px;max-height:120px;border-radius:10px;border:1px solid var(--line);display:block}
+.field .err{display:none;color:var(--danger);font-size:15px;font-weight:600;margin-top:4px}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--danger)}
+.field.invalid .err{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;background:var(--surface);border:2px solid var(--field-line);border-radius:12px;padding:12px;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;min-height:52px}
+.seg button[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:var(--lemon-500)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:var(--lemon-100);border:2px solid transparent;border-radius:999px;padding:8px 18px;font-size:16px;font-weight:700;color:var(--charcoal);cursor:pointer;min-height:44px}
+.chips button[aria-pressed="true"]{background:var(--lemon-500);border-color:var(--charcoal)}
+.radio-row{display:flex;gap:10px;flex-wrap:wrap}
+.radio-row label{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--field-line);border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:48px}
+.radio-row input{width:20px;height:20px;accent-color:var(--charcoal)}
+select option:disabled{color:#94928B}
+
+/* confirmation */
+.confirm-head{background:var(--charcoal);color:var(--cream);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.confirm-head h3{margin:0 0 6px;font-size:22px;font-weight:700}
+.confirm-head p{margin:0;color:var(--neutral-300)}
+.msgbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:16px;line-height:1.9;word-break:break-word}
+.actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.actions-row .btn{flex:1 1 150px}
+
+/* tracking */
+.track{display:flex;gap:0;margin:16px 0 4px;position:relative}
+.track::before{content:"";position:absolute;top:17px;inset-inline-start:12.5%;width:75%;height:3px;background:var(--line)}
+.track .tstep{flex:1 1 0;min-width:0;text-align:center;position:relative;padding-top:34px;font-size:14px;font-weight:700;color:var(--muted)}
+.track .tstep::before{content:"";position:absolute;top:8px;right:50%;transform:translateX(50%);width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--line);z-index:1}
+.track .tstep.done{color:var(--ink)}
+.track .tstep.done::before{background:var(--lemon-500);border-color:var(--charcoal)}
+
+/* orders list */
+.order-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--surface)}
+.order-item .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.order-item .top b{color:var(--ink)}
+.order-item p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.empty{border:2px dashed var(--field-line);border-radius:12px;padding:26px;text-align:center;color:var(--muted);background:var(--surface)}
+
+/* tables */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--neutral-100);color:var(--ink);font-weight:700}
+tr:last-child td{border:0}
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.counter{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.counter b{display:block;font-size:34px;font-weight:700;color:var(--charcoal);line-height:1.2;font-variant-numeric:tabular-nums}
+.counter span{color:var(--muted);font-weight:600;font-size:15px}
+
+footer.site{background:var(--charcoal);color:var(--neutral-300);padding:28px 0 36px;margin-top:20px}
+footer.site .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer.site b{color:var(--cream)}
+.hidden{display:none!important}
+.view{display:none}
+.view.active{display:block}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG logo definitions — LEMON v5 mark (pin + lemon + leaf + motion trails), geometry from the brand starter files ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="markLight">
+      <g transform="translate(12,12) scale(1.08)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 43 H34" stroke="#F5D928" stroke-width="8" fill="none"/>
+        <path d="M3 59 H29" stroke="#F5D928" stroke-width="6" fill="none"/>
+        <path d="M13 75 H34" stroke="#F5D928" stroke-width="5" fill="none"/>
+        <path d="M67 18 C43 18 27 36 27 58 C27 82 51 108 67 128 C83 108 107 82 107 58 C107 36 91 18 67 18Z" fill="#202124"/>
+        <path d="M67 42 C55 34 43 44 43 60 C43 75 54 88 67 94 C80 88 91 75 91 60 C91 44 79 34 67 42Z" fill="#F5D928"/>
+        <path d="M67 43 C63 52 63 65 67 78" fill="none" stroke="#FFF39A" stroke-width="3"/>
+        <path d="M69 19 C73 5 91 1 104 7 C99 21 85 29 69 19Z" fill="#76B947"/>
+        <path d="M72 19 L96 9" fill="none" stroke="#4B9B32" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="markDark">
+      <g transform="translate(12,12) scale(1.08)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 43 H34" stroke="#F5D928" stroke-width="8" fill="none"/>
+        <path d="M3 59 H29" stroke="#F5D928" stroke-width="6" fill="none"/>
+        <path d="M13 75 H34" stroke="#F5D928" stroke-width="5" fill="none"/>
+        <path d="M67 18 C43 18 27 36 27 58 C27 82 51 108 67 128 C83 108 107 82 107 58 C107 36 91 18 67 18Z" fill="#F5D928"/>
+        <path d="M67 42 C55 34 43 44 43 60 C43 75 54 88 67 94 C80 88 91 75 91 60 C91 44 79 34 67 42Z" fill="#202124"/>
+        <path d="M69 19 C73 5 91 1 104 7 C99 21 85 29 69 19Z" fill="#76B947"/>
+        <path d="M72 19 L96 9" fill="none" stroke="#4B9B32" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="appIcon">
+      <rect x="0" y="0" width="512" height="512" rx="112" fill="#F5D928"/>
+      <g transform="translate(125,83) scale(2.25)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M67 18 C43 18 27 36 27 58 C27 82 51 108 67 128 C83 108 107 82 107 58 C107 36 91 18 67 18Z" fill="#202124"/>
+        <path d="M67 42 C55 34 43 44 43 60 C43 75 54 88 67 94 C80 88 91 75 91 60 C91 44 79 34 67 42Z" fill="#F5D928"/>
+        <path d="M69 19 C73 5 91 1 104 7 C99 21 85 29 69 19Z" fill="#76B947"/>
+        <path d="M72 19 L96 9" fill="none" stroke="#4B9B32" stroke-width="2"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="50" height="58" viewBox="0 0 140 162" role="img" aria-label="شعار ليمون دليفري"><use href="#markDark"/></svg>
+      <div><b>ليمون دليفري</b><small>كل طلباتك… لباب البيت</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="main" aria-label="التنقل الرئيسي">
+  <div class="wrap">
+    <button type="button" data-nav="home" aria-current="page">الرئيسية</button>
+    <button type="button" data-nav="order">اطلب أي حاجة</button>
+    <button type="button" data-nav="myorders">طلباتي</button>
+    <button type="button" data-nav="driver">سجّل كسائق</button>
+    <button type="button" data-nav="prices">الأسعار والشروط</button>
+    <button type="button" data-nav="admin">الإدارة</button>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<div class="view active" id="view-home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <h1>اطلب أي حاجة… واحنا نجيبها لحد البيت</h1>
+        <p>اكتب الطلب أو الخدمة اللي إنت عايزها، واحنا نتولى تحضيرها أو شراءها وبعدين توصيلها لحد باب البيت. مفيش كتالوج ومفيش لف — إنت بتطلب، واحنا بننفّذ.</p>
+        <div class="cta">
+          <button type="button" class="btn btn-lime" data-nav="order">اطلب أي حاجة</button>
+          <button type="button" class="btn btn-navy" data-nav="driver">سجّل كسائق</button>
+        </div>
+      </div>
+      <div class="art">
+        <svg width="150" height="150" viewBox="0 0 512 512" aria-hidden="true"><use href="#appIcon"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="block">
+      <h2 class="sec">إزاي بيشتغل؟</h2>
+      <p class="lead">أربع خطوات بسيطة، والتأكيد كله على واتساب.</p>
+      <div class="card" style="padding-top:6px;padding-bottom:6px">
+        <ol class="steps">
+          <li><b>اطلب أي حاجة</b> — اكتب اللي إنت عايزه في الاستمارة: طلب شراء أو خدمة، بالتفاصيل والعنوان.</li>
+          <li><b>نأكد السعر على واتساب</b> — تبعت طلبك بنفسك على واتساب المنصة، والفريق يأكد معاك سعر الأغراض أو الخدمة قبل أي شراء.</li>
+          <li><b>نجهّز / نشتري</b> — بعد تأكيدك، الفريق يجهّز طلبك أو يشتريه.</li>
+          <li><b>نوصّل لحد البيت</b> — الطلب يوصلك، والدفع نقدًا عند الاستلام.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec">ممكن تطلب إيه؟</h2>
+      <div class="card">
+        <div class="chips" style="pointer-events:none">
+          <button type="button" tabindex="-1">أكل</button>
+          <button type="button" tabindex="-1">بقالة</button>
+          <button type="button" tabindex="-1">صيدلية</button>
+          <button type="button" tabindex="-1">مشاوير</button>
+          <button type="button" tabindex="-1">خدمة منزلية</button>
+          <button type="button" tabindex="-1">غيره</button>
+        </div>
+        <p style="margin:14px 0 0">أي طلب شراء من أي مكان، أو خدمة محتاج حد يعملها لك. اكتبها زي ما هي في دماغك، والفريق هيظبطها معاك على واتساب.</p>
+        <p style="margin:10px 0 0"><button type="button" class="btn btn-blue btn-sm" data-nav="order">ابدأ طلبك</button></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="card soft">
+        <h2 class="sec" style="font-size:22px">بتدور على شغل توصيل؟</h2>
+        <p style="margin:0 0 12px">انضم كمندوب توصيل في صبيح وههيا. سجّل بياناتك، والفريق هيتواصل معاك على واتساب.</p>
+        <button type="button" class="btn btn-navy btn-sm" data-nav="driver">سجّل كسائق</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= ORDER ================= -->
+<div class="view" id="view-order">
+  <main class="wrap">
+    <section class="block">
+      <h2 class="sec">اطلب أي حاجة</h2>
+      <p class="lead">املأ الاستمارة، وفي الآخر هتجهز لك رسالة واتساب تبعتها بنفسك للمنصة.</p>
+
+      <form id="orderForm" novalidate>
+        <div class="card">
+          <div class="field">
+            <label>نوع الطلب <span class="req">*</span></label>
+            <div class="seg" role="group" aria-label="نوع الطلب">
+              <button type="button" id="typeBuy" aria-pressed="true">طلب شراء</button>
+              <button type="button" id="typeService" aria-pressed="false">خدمة</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>فئات سريعة</label>
+            <div class="chips" id="catChips">
+              <button type="button" data-cat="أكل" data-type="طلب شراء">أكل</button>
+              <button type="button" data-cat="بقالة" data-type="طلب شراء">بقالة</button>
+              <button type="button" data-cat="صيدلية" data-type="طلب شراء">صيدلية</button>
+              <button type="button" data-cat="مشاوير" data-type="خدمة">مشاوير</button>
+              <button type="button" data-cat="خدمة منزلية" data-type="خدمة">خدمة منزلية</button>
+              <button type="button" data-cat="غيره" data-type="">غيره</button>
+            </div>
+            <p class="note" style="margin:8px 0 0">اختيار فئة بيظبط نوع الطلب وبيتكتب في رسالتك.</p>
+          </div>
+
+          <div class="field" id="fDetails">
+            <label for="oDetails">إيه اللي عايزه؟ <span class="req">*</span></label>
+            <textarea id="oDetails" placeholder="اكتب طلبك بالتفصيل… مثال: كيلو سكر وكيس أرز من أي سوبر ماركت قريب"></textarea>
+            <span class="err">اكتب تفاصيل الطلب الأول.</span>
+          </div>
+
+          <div class="field">
+            <label for="oQty">الكمية / ملاحظات</label>
+            <input type="text" id="oQty" placeholder="مثال: ٢ من كل حاجة، أو أي ملحوظة تانية">
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="grid2">
+            <div class="field" id="fName">
+              <label for="oName">الاسم <span class="req">*</span></label>
+              <input type="text" id="oName" autocomplete="name" placeholder="اسمك">
+              <span class="err">اكتب اسمك.</span>
+            </div>
+            <div class="field" id="fPhone">
+              <label for="oPhone">رقم التليفون <span class="req">*</span></label>
+              <input type="tel" id="oPhone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx">
+              <span class="err">اكتب رقم موبايل مصري صحيح (١١ رقم بيبدأ بـ 01).</span>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="field" id="fArea">
+              <label for="oArea">المنطقة <span class="req">*</span></label>
+              <select id="oArea">
+                <option value="">اختر المنطقة…</option>
+                <option value="قرية صبيح">قرية صبيح</option>
+                <option value="ههيا">ههيا</option>
+                <option value="" disabled>الزقازيق — قريبًا</option>
+              </select>
+              <span class="err">اختر المنطقة.</span>
+            </div>
+            <div class="field">
+              <label>الوقت المناسب</label>
+              <div class="radio-row">
+                <label><input type="radio" name="oWhen" value="دلوقتي" checked> دلوقتي</label>
+                <label><input type="radio" name="oWhen" value="وقت محدد"> وقت محدد</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field hidden" id="timeField">
+            <label for="oTime">الساعة كام؟</label>
+            <input type="time" id="oTime">
+          </div>
+
+          <div class="field">
+            <label for="oAddress">العنوان بالتفصيل</label>
+            <textarea id="oAddress" style="min-height:64px" placeholder="الشارع، علامة مميزة، رقم البيت…"></textarea>
+          </div>
+
+          <div class="card soft" style="margin:6px 0 16px">
+            <b>مهم:</b> الاستمارة دي مش بتبعت الطلب لوحدها. في الخطوة الجاية هتجهز لك رسالة واتساب، وإنت اللي تبعتها بنفسك للمنصة.
+          </div>
+
+          <button type="submit" class="btn btn-blue" style="width:100%">جهّز الطلب</button>
+        </div>
+      </form>
+
+      <!-- Order confirmation -->
+      <div id="orderConfirm" class="hidden">
+        <div class="confirm-head">
+          <h3>طلبك جاهز للإرسال</h3>
+          <p>الطلب بيتبعت منك إنت على واتساب — المنصة مش بتستلمه تلقائيًا. دوس الزر الأخضر وابعت الرسالة زي ما هي.</p>
+        </div>
+        <div class="card">
+          <p style="margin:0 0 8px"><b>نص الرسالة:</b></p>
+          <div class="msgbox" id="orderMsg"></div>
+          <div style="margin-top:14px">
+            <a class="btn btn-wa" id="orderWaBtn" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="orderCopy">نسخ الرسالة</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="orderDownload">تحميل الرسالة</button>
+            <button type="button" class="btn btn-navy btn-sm" data-nav="myorders">شوف طلباتي</button>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:20px 0 6px">
+          <p style="margin:0"><span class="badge soft">التتبع تجريبي — التأكيد الفعلي بيتم على واتساب</span></p>
+          <div class="track" id="orderTrack">
+            <div class="tstep done">اتجهزت الرسالة</div>
+            <div class="tstep">في انتظار إرسالك</div>
+            <div class="tstep">تأكيد السعر</div>
+            <div class="tstep">التوصيل</div>
+          </div>
+          <p class="note">دي حالة تجريبية للعرض بس. التأكيد الحقيقي والسعر النهائي بيتموا معاك على واتساب قبل الشراء أو التحضير.</p>
+          <p style="margin:12px 0 0"><button type="button" class="btn btn-blue btn-sm" id="newOrderBtn">طلب جديد</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MY ORDERS ================= -->
+<div class="view" id="view-myorders">
+  <main class="wrap">
+    <section class="block">
+      <h2 class="sec">طلباتي</h2>
+      <p class="lead">الطلبات اللي جهزتها من المتصفح ده في الجلسة دي بس. السجل الحقيقي هو رسائل واتساب.</p>
+      <div id="ordersList"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= DRIVER ================= -->
+<div class="view" id="view-driver">
+  <main class="wrap">
+    <section class="block">
+      <h2 class="sec">سجّل كسائق — انضم كمندوب</h2>
+      <p class="lead">املأ بياناتك، وهتجهز لك رسالة واتساب تبعتها بنفسك للمنصة. الفريق هيتواصل معاك على واتساب بعدها.</p>
+
+      <form id="driverForm" novalidate>
+        <div class="card">
+          <div class="grid2">
+            <div class="field" id="fdName">
+              <label for="dName">الاسم <span class="req">*</span></label>
+              <input type="text" id="dName" autocomplete="name" placeholder="اسمك بالكامل">
+              <span class="err">اكتب اسمك.</span>
+            </div>
+            <div class="field" id="fdPhone">
+              <label for="dPhone">رقم التليفون <span class="req">*</span></label>
+              <input type="tel" id="dPhone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx">
+              <span class="err">اكتب رقم موبايل مصري صحيح (١١ رقم بيبدأ بـ 01).</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>نوع المركبة</label>
+            <div class="radio-row">
+              <label><input type="radio" name="dVehicle" value="موتوسيكل" checked> موتوسيكل</label>
+              <label><input type="radio" name="dVehicle" value="عربية"> عربية</label>
+              <label><input type="radio" name="dVehicle" value="توك توك"> توك توك</label>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="field" id="fdArea">
+              <label for="dArea">المنطقة <span class="req">*</span></label>
+              <select id="dArea">
+                <option value="">اختر المنطقة…</option>
+                <option value="صبيح">صبيح</option>
+                <option value="ههيا">ههيا</option>
+                <option value="" disabled>الزقازيق — قريبًا</option>
+              </select>
+              <span class="err">اختر المنطقة.</span>
+            </div>
+            <div class="field">
+              <label>الرخصة</label>
+              <div class="radio-row">
+                <label><input type="radio" name="dLicense" value="عندي رخصة سارية" checked> عندي رخصة سارية</label>
+                <label><input type="radio" name="dLicense" value="لسه"> لسه</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="dLicenseNo">رقم الرخصة</label>
+              <input type="text" id="dLicenseNo" placeholder="رقم الرخصة (اختياري)">
+            </div>
+            <div class="field">
+              <label for="dLicensePhoto">صورة الرخصة (إن وجدت)</label>
+              <input type="file" id="dLicensePhoto" accept="image/*">
+              <div class="license-preview hidden" id="licensePreview">
+                <img id="licensePreviewImg" alt="معاينة صورة الرخصة">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>التوفر</label>
+            <div class="radio-row" style="margin-bottom:10px">
+              <label><input type="radio" name="dAvail" value="دوام كامل" checked> دوام كامل</label>
+              <label><input type="radio" name="dAvail" value="دوام جزئي"> دوام جزئي</label>
+            </div>
+            <input type="text" id="dTimes" placeholder="الأوقات المتاحة… مثال: من ٤ العصر لـ ١١ بالليل">
+          </div>
+
+          <div class="field">
+            <label for="dNotes">ملاحظات</label>
+            <textarea id="dNotes" style="min-height:64px" placeholder="أي حاجة عايز الفريق يعرفها…"></textarea>
+          </div>
+
+          <div class="card soft" style="margin:6px 0 16px">
+            <b>مهم:</b> التسجيل مش بيتبعت لوحده. هتجهز لك رسالة واتساب تبعتها بنفسك، والفريق يتواصل معاك على واتساب. مفيش قبول فوري ومفيش لوحة تحكم للسائقين.
+          </div>
+
+          <button type="submit" class="btn btn-blue" style="width:100%">جهّز طلب الانضمام</button>
+        </div>
+      </form>
+
+      <!-- Driver confirmation -->
+      <div id="driverConfirm" class="hidden">
+        <div class="confirm-head">
+          <h3>طلب انضمامك جاهز للإرسال</h3>
+          <p>الطلب بيتبعت منك إنت على واتساب — المنصة مش بتستلمه تلقائيًا. بعد ما تبعته، الفريق هيتواصل معاك على واتساب.</p>
+        </div>
+        <div class="card">
+          <p style="margin:0 0 8px"><b>نص الرسالة:</b></p>
+          <div class="msgbox" id="driverMsg"></div>
+          <div class="card soft hidden" id="licensePhotoReminder" style="margin:14px 0 0">
+            <b>تذكير:</b> أرفق صورة الرخصة في رسالة الواتساب
+          </div>
+          <div style="margin-top:14px">
+            <a class="btn btn-wa" id="driverWaBtn" href="#" target="_blank" rel="noopener">ابعت طلب الانضمام على واتساب</a>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="driverCopy">نسخ الرسالة</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="driverDownload">تحميل الرسالة</button>
+          </div>
+          <p style="margin:14px 0 0"><button type="button" class="btn btn-blue btn-sm" id="newDriverBtn">تسجيل جديد</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= PRICES ================= -->
+<div class="view" id="view-prices">
+  <main class="wrap">
+    <section class="block">
+      <h2 class="sec">الأسعار والشروط</h2>
+      <p class="lead">كل حاجة واضحة من الأول، من غير مفاجآت.</p>
+
+      <div class="card">
+        <ol class="steps">
+          <li><b>رسم التوصيل 30 ج للطلب.</b> ثابت، ومفيش توصيل مجاني.</li>
+          <li><b>الدفع نقدًا عند الاستلام.</b> بتدفع لما طلبك يوصلك.</li>
+          <li><b>سعر الأغراض أو الخدمة نفسها</b> بيتم تأكيده معاك على واتساب قبل الشراء أو التحضير — مش هنتشري ولا نجهز أي حاجة قبل ما توافق على السعر.</li>
+          <li><b>التغطية الحالية:</b> قرية صبيح وههيا. الزقازيق قريبًا.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 class="sec" style="font-size:21px">قاعدة الأدوية</h2>
+        <p style="margin:0">الأدوية تُصرف بوصفة سارية — الصيدلية تتحقق من الوصفة قبل التسليم، والتغليف مختوم، ولا توجد استشارات طبية. لو طلبك فيه دواء، جهّز صورة الوصفة عشان تبعتها على واتساب مع الطلب.</p>
+      </div>
+
+      <div class="card soft">
+        <h2 class="sec" style="font-size:21px">إزاي بيتم الطلب؟</h2>
+        <p style="margin:0">بتجهّز طلبك هنا، وبتبعته بنفسك على واتساب المنصة <b dir="ltr">+201288904626</b>. المنصة مش بتستلم أي طلب تلقائيًا من الموقع — الواتساب هو وسيلة الطلب والتأكيد.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= ADMIN ================= -->
+<div class="view" id="view-admin">
+  <main class="wrap">
+    <section class="block">
+      <h2 class="sec">الإدارة</h2>
+
+      <div class="card soft" style="margin-top:6px">
+        الصفحة دي بتعرض الطلبات المقدّمة من هذا المتصفح فقط، والـPIN مؤقت لهذه الجلسة وليس حماية فعلية. السجل الحقيقي هو رسائل واتساب.
+      </div>
+
+      <!-- PIN gate -->
+      <div id="pinGate" class="card">
+        <div id="pinSetWrap">
+          <h2 class="sec" style="font-size:21px">إنشاء PIN</h2>
+          <p class="note" style="margin:0 0 12px">دي أول مرة تدخل الإدارة في الجلسة دي. اختر PIN (٤ أرقام على الأقل) — هيتمسح بإغلاق التبويب.</p>
+          <form id="pinSetForm" novalidate>
+            <div class="field" id="fpSet">
+              <label for="pinNew">الـPIN الجديد</label>
+              <input type="password" id="pinNew" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="new-password">
+              <span class="err">الـPIN لازم يكون ٤ أرقام على الأقل.</span>
+            </div>
+            <button type="submit" class="btn btn-blue">إنشاء ودخول</button>
+          </form>
+        </div>
+        <div id="pinLoginWrap" class="hidden">
+          <h2 class="sec" style="font-size:21px">دخول الإدارة</h2>
+          <form id="pinLoginForm" novalidate>
+            <div class="field" id="fpLogin">
+              <label for="pinEnter">الـPIN</label>
+              <input type="password" id="pinEnter" inputmode="numeric" dir="ltr" style="text-align:right" autocomplete="current-password">
+              <span class="err">الـPIN مش صح. حاول تاني.</span>
+            </div>
+            <button type="submit" class="btn btn-blue">دخول</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="adminDash" class="hidden">
+        <div class="counters">
+          <div class="counter"><b id="cntOrders">0</b><span>طلبات العملاء</span></div>
+          <div class="counter"><b id="cntDrivers">0</b><span>طلبات السائقين</span></div>
+        </div>
+
+        <h2 class="sec" style="font-size:21px">طلبات العملاء</h2>
+        <div class="tblwrap" style="margin-bottom:22px">
+          <table>
+            <thead><tr><th>النوع</th><th>التفاصيل</th><th>الاسم</th><th>التليفون</th><th>المنطقة</th><th>الوقت</th></tr></thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+
+        <h2 class="sec" style="font-size:21px">طلبات السائقين</h2>
+        <div class="tblwrap" style="margin-bottom:22px">
+          <table>
+            <thead><tr><th>الاسم</th><th>التليفون</th><th>المركبة</th><th>المنطقة</th><th>الرخصة</th><th>التوفر</th></tr></thead>
+            <tbody id="adminDriversBody"></tbody>
+          </table>
+        </div>
+
+        <h2 class="sec" style="font-size:21px">ملخص الإعدادات</h2>
+        <div class="card" style="margin-top:6px">
+          <ol class="steps">
+            <li><b>رسم التوصيل:</b> 30 ج للطلب — بلا توصيل مجاني.</li>
+            <li><b>واتساب المنصة:</b> <span dir="ltr">+201288904626</span></li>
+            <li><b>التغطية:</b> قرية صبيح وههيا — الزقازيق قريبًا.</li>
+            <li><b>الدفع:</b> نقدًا عند الاستلام.</li>
+          </ol>
+        </div>
+        <p><button type="button" class="btn btn-ghost btn-sm" id="adminLock">قفل الإدارة</button></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <svg width="38" height="44" viewBox="0 0 140 162" aria-hidden="true"><use href="#markDark"/></svg>
+    <div>
+      <b>ليمون دليفري</b> — كل طلباتك… لباب البيت<br>
+      الطلب والتأكيد على واتساب المنصة: <span dir="ltr">+201288904626</span> · التغطية: صبيح وههيا
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var WA_NUMBER = "201288904626";
+
+/* ---------- In-memory session state only (nothing is persisted) ---------- */
+var state = {
+  orders: [],        // customer orders prepared in this tab/session
+  drivers: [],       // driver applications prepared in this tab/session
+  adminPin: null,    // set on first admin entry; gone when the tab closes
+  adminUnlocked: false
+};
+
+/* ---------- Navigation ---------- */
+var navButtons = document.querySelectorAll("[data-nav]");
+function showView(name){
+  var views = document.querySelectorAll(".view");
+  for (var i=0;i<views.length;i++){ views[i].classList.toggle("active", views[i].id === "view-"+name); }
+  var tops = document.querySelectorAll("nav.main [data-nav]");
+  for (var j=0;j<tops.length;j++){
+    if (tops[j].getAttribute("data-nav") === name) tops[j].setAttribute("aria-current","page");
+    else tops[j].removeAttribute("aria-current");
+  }
+  if (name === "admin") renderAdminGate();
+  if (name === "myorders") renderMyOrders();
+  window.scrollTo(0,0);
+}
+for (var n=0;n<navButtons.length;n++){
+  navButtons[n].addEventListener("click", function(){
+    var target = this.getAttribute("data-nav");
+    if (target === "admin" || target === "driver"){ if (location.hash !== "#" + target) location.hash = target; }
+    else if (location.hash === "#admin" || location.hash === "#driver"){ history.pushState(null, "", location.pathname + location.search); }
+    showView(target);
+  });
+}
+function routeFromHash(){
+  if (location.hash === "#admin") showView("admin");
+  else if (location.hash === "#driver") showView("driver");
+}
+window.addEventListener("hashchange", routeFromHash);
+
+/* ---------- Helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function validPhone(v){
+  var d = (v||"").replace(/[\s-]/g,"");
+  if (d.indexOf("+20") === 0) d = "0" + d.slice(3);
+  else if (d.indexOf("20") === 0 && d.length === 12) d = "0" + d.slice(2);
+  return /^01[0125][0-9]{8}$/.test(d) ? d : null;
+}
+function setInvalid(fieldId, bad){
+  var f = $(fieldId); if (!f) return;
+  f.classList.toggle("invalid", !!bad);
+}
+function copyText(text, btn){
+  function done(){ var old = btn.textContent; btn.textContent = "تم النسخ"; setTimeout(function(){ btn.textContent = old; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+function downloadText(text, filename){
+  var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 500);
+}
+function esc(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---------- Order form: type + category chips ---------- */
+var orderType = "طلب شراء";
+var orderCat = "";
+function setOrderType(t){
+  orderType = t;
+  $("typeBuy").setAttribute("aria-pressed", t === "طلب شراء" ? "true" : "false");
+  $("typeService").setAttribute("aria-pressed", t === "خدمة" ? "true" : "false");
+}
+$("typeBuy").addEventListener("click", function(){ setOrderType("طلب شراء"); });
+$("typeService").addEventListener("click", function(){ setOrderType("خدمة"); });
+
+var chips = document.querySelectorAll("#catChips button");
+for (var c=0;c<chips.length;c++){
+  chips[c].addEventListener("click", function(){
+    var cat = this.getAttribute("data-cat");
+    var t = this.getAttribute("data-type");
+    var wasActive = this.getAttribute("aria-pressed") === "true";
+    for (var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed","false");
+    if (wasActive){ orderCat = ""; return; }
+    this.setAttribute("aria-pressed","true");
+    orderCat = cat;
+    if (t) setOrderType(t);
+  });
+}
+
+/* timing toggle */
+var whenRadios = document.querySelectorAll('input[name="oWhen"]');
+for (var w=0;w<whenRadios.length;w++){
+  whenRadios[w].addEventListener("change", function(){
+    var v = document.querySelector('input[name="oWhen"]:checked').value;
+    $("timeField").classList.toggle("hidden", v !== "وقت محدد");
+  });
+}
+
+/* ---------- Order submit ---------- */
+var lastOrderMsg = "";
+$("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var details = $("oDetails").value.trim();
+  var qty = $("oQty").value.trim();
+  var name = $("oName").value.trim();
+  var phone = validPhone($("oPhone").value);
+  var area = $("oArea").value;
+  var address = $("oAddress").value.trim();
+  var when = document.querySelector('input[name="oWhen"]:checked').value;
+  var time = $("oTime").value;
+
+  var ok = true;
+  setInvalid("fDetails", !details); if (!details) ok = false;
+  setInvalid("fName", !name); if (!name) ok = false;
+  setInvalid("fPhone", !phone); if (!phone) ok = false;
+  setInvalid("fArea", !area); if (!area) ok = false;
+  if (!ok){ window.scrollTo(0, $("orderForm").offsetTop - 70); return; }
+
+  var whenText = when === "وقت محدد" ? ("وقت محدد" + (time ? " — الساعة " + time : "")) : "دلوقتي";
+
+  var lines = [];
+  lines.push("طلب جديد — ليمون دليفري");
+  lines.push("نوع الطلب: " + orderType + (orderCat ? " (" + orderCat + ")" : ""));
+  lines.push("اللي عايزه: " + details);
+  if (qty) lines.push("الكمية / ملاحظات: " + qty);
+  lines.push("الاسم: " + name);
+  lines.push("التليفون: " + phone);
+  lines.push("المنطقة: " + area);
+  if (address) lines.push("العنوان: " + address);
+  lines.push("الوقت المناسب: " + whenText);
+  if (orderCat === "صيدلية") lines.push("ملحوظة: الطلب فيه أدوية — هرفق صورة الوصفة السارية مع الرسالة.");
+  lastOrderMsg = lines.join("\n");
+
+  state.orders.push({
+    type: orderType, cat: orderCat, details: details, qty: qty,
+    name: name, phone: phone, area: area, address: address,
+    when: whenText, msg: lastOrderMsg
+  });
+
+  $("orderMsg").textContent = lastOrderMsg;
+  $("orderWaBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastOrderMsg);
+  $("orderForm").classList.add("hidden");
+  $("orderConfirm").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+$("orderCopy").addEventListener("click", function(){ copyText(lastOrderMsg, this); });
+$("orderDownload").addEventListener("click", function(){ downloadText(lastOrderMsg, "طلب-ليمون-دليفري.txt"); });
+$("newOrderBtn").addEventListener("click", function(){
+  $("orderForm").reset();
+  setOrderType("طلب شراء"); orderCat = "";
+  for (var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed","false");
+  $("timeField").classList.add("hidden");
+  $("orderConfirm").classList.add("hidden");
+  $("orderForm").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+
+/* ---------- My orders ---------- */
+function trackHTML(){
+  return '<p style="margin:10px 0 0"><span class="badge soft">التتبع تجريبي — التأكيد الفعلي بيتم على واتساب</span></p>' +
+    '<div class="track">' +
+    '<div class="tstep done">اتجهزت الرسالة</div>' +
+    '<div class="tstep">في انتظار إرسالك</div>' +
+    '<div class="tstep">تأكيد السعر</div>' +
+    '<div class="tstep">التوصيل</div></div>';
+}
+function renderMyOrders(){
+  var box = $("ordersList");
+  if (!state.orders.length){
+    box.innerHTML = '<div class="empty">لسه مفيش طلبات في الجلسة دي.<br><button type="button" class="btn btn-blue btn-sm" data-nav="order" style="margin-top:12px">اطلب أي حاجة</button></div>';
+    var b = box.querySelector("[data-nav]");
+    if (b) b.addEventListener("click", function(){ showView("order"); });
+    return;
+  }
+  var html = "";
+  for (var i = state.orders.length - 1; i >= 0; i--){
+    var o = state.orders[i];
+    html += '<div class="order-item"><div class="top"><b>' + esc(o.type) + (o.cat ? " — " + esc(o.cat) : "") + '</b>' +
+      '<span class="badge blue">حالة تجريبية</span></div>' +
+      '<p>' + esc(o.details) + '</p>' +
+      '<p>' + esc(o.name) + ' · <span dir="ltr">' + esc(o.phone) + '</span> · ' + esc(o.area) + ' · ' + esc(o.when) + '</p>' +
+      trackHTML() + '</div>';
+  }
+  box.innerHTML = html;
+}
+
+/* ---------- Driver form ---------- */
+var lastDriverMsg = "";
+var driverHasLicensePhoto = false;
+$("dLicensePhoto").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  driverHasLicensePhoto = !!file;
+  if (file){
+    $("licensePreviewImg").src = URL.createObjectURL(file);
+    $("licensePreview").classList.remove("hidden");
+  } else {
+    $("licensePreviewImg").removeAttribute("src");
+    $("licensePreview").classList.add("hidden");
+  }
+});
+$("driverForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("dName").value.trim();
+  var phone = validPhone($("dPhone").value);
+  var vehicle = document.querySelector('input[name="dVehicle"]:checked').value;
+  var area = $("dArea").value;
+  var license = document.querySelector('input[name="dLicense"]:checked').value;
+  var licenseNo = $("dLicenseNo").value.trim();
+  var avail = document.querySelector('input[name="dAvail"]:checked').value;
+  var times = $("dTimes").value.trim();
+  var notes = $("dNotes").value.trim();
+
+  var ok = true;
+  setInvalid("fdName", !name); if (!name) ok = false;
+  setInvalid("fdPhone", !phone); if (!phone) ok = false;
+  setInvalid("fdArea", !area); if (!area) ok = false;
+  if (!ok){ window.scrollTo(0, $("driverForm").offsetTop - 70); return; }
+
+  var lines = [];
+  lines.push("طلب انضمام كمندوب — ليمون دليفري");
+  lines.push("الاسم: " + name);
+  lines.push("التليفون: " + phone);
+  lines.push("نوع المركبة: " + vehicle);
+  lines.push("المنطقة: " + area);
+  lines.push("الرخصة: " + license);
+  if (licenseNo) lines.push("رقم الرخصة: " + licenseNo);
+  lines.push("التوفر: " + avail + (times ? " — " + times : ""));
+  if (notes) lines.push("ملاحظات: " + notes);
+  lastDriverMsg = lines.join("\n");
+
+  state.drivers.push({
+    name: name, phone: phone, vehicle: vehicle, area: area,
+    license: license, avail: avail, times: times, notes: notes, msg: lastDriverMsg
+  });
+
+  $("driverMsg").textContent = lastDriverMsg;
+  $("driverWaBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastDriverMsg);
+  $("licensePhotoReminder").classList.toggle("hidden", !driverHasLicensePhoto);
+  $("driverForm").classList.add("hidden");
+  $("driverConfirm").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+$("driverCopy").addEventListener("click", function(){ copyText(lastDriverMsg, this); });
+$("driverDownload").addEventListener("click", function(){ downloadText(lastDriverMsg, "طلب-انضمام-مندوب.txt"); });
+$("newDriverBtn").addEventListener("click", function(){
+  $("driverForm").reset();
+  driverHasLicensePhoto = false;
+  $("licensePreviewImg").removeAttribute("src");
+  $("licensePreview").classList.add("hidden");
+  $("licensePhotoReminder").classList.add("hidden");
+  $("driverConfirm").classList.add("hidden");
+  $("driverForm").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+
+/* ---------- Admin ---------- */
+function renderAdminGate(){
+  var hasPin = !!state.adminPin;
+  $("pinSetWrap").classList.toggle("hidden", hasPin);
+  $("pinLoginWrap").classList.toggle("hidden", !hasPin || state.adminUnlocked);
+  $("pinGate").classList.toggle("hidden", state.adminUnlocked);
+  $("adminDash").classList.toggle("hidden", !state.adminUnlocked);
+  if (state.adminUnlocked) renderAdminDash();
+}
+$("pinSetForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = $("pinNew").value.trim();
+  if (!/^[0-9]{4,}$/.test(v)){ setInvalid("fpSet", true); return; }
+  setInvalid("fpSet", false);
+  state.adminPin = v;
+  state.adminUnlocked = true;
+  $("pinNew").value = "";
+  renderAdminGate();
+});
+$("pinLoginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = $("pinEnter").value.trim();
+  if (v !== state.adminPin){ setInvalid("fpLogin", true); return; }
+  setInvalid("fpLogin", false);
+  state.adminUnlocked = true;
+  $("pinEnter").value = "";
+  renderAdminGate();
+});
+$("adminLock").addEventListener("click", function(){
+  state.adminUnlocked = false;
+  renderAdminGate();
+});
+function renderAdminDash(){
+  $("cntOrders").textContent = state.orders.length;
+  $("cntDrivers").textContent = state.drivers.length;
+  var ob = $("adminOrdersBody");
+  if (!state.orders.length){
+    ob.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">مفيش طلبات عملاء في الجلسة دي.</td></tr>';
+  } else {
+    var h = "";
+    for (var i=0;i<state.orders.length;i++){
+      var o = state.orders[i];
+      h += "<tr><td>" + esc(o.type) + (o.cat ? " (" + esc(o.cat) + ")" : "") + "</td><td>" + esc(o.details) + "</td><td>" + esc(o.name) +
+        '</td><td dir="ltr" style="text-align:left">' + esc(o.phone) + "</td><td>" + esc(o.area) + "</td><td>" + esc(o.when) + "</td></tr>";
+    }
+    ob.innerHTML = h;
+  }
+  var db = $("adminDriversBody");
+  if (!state.drivers.length){
+    db.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">مفيش طلبات سائقين في الجلسة دي.</td></tr>';
+  } else {
+    var h2 = "";
+    for (var j=0;j<state.drivers.length;j++){
+      var d = state.drivers[j];
+      h2 += "<tr><td>" + esc(d.name) + '</td><td dir="ltr" style="text-align:left">' + esc(d.phone) + "</td><td>" + esc(d.vehicle) +
+        "</td><td>" + esc(d.area) + "</td><td>" + esc(d.license) + "</td><td>" + esc(d.avail) + (d.times ? " — " + esc(d.times) : "") + "</td></tr>";
+    }
+    db.innerHTML = h2;
+  }
+}
+
+routeFromHash();
+})();
+</script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function () {}); }</script>
+</body>
+</html>
