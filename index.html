@@ -1025,7 +1025,7 @@ function renderAdminDash(){
   }
 }
 
-/* ---------- Interactive map picker (Leaflet + CartoDB light_all tiles, lazy-loaded on first open) ---------- */
+/* ---------- Interactive map picker (Leaflet + Esri World Street Map tiles, lazy-loaded on first open) ---------- */
 var MAP_DEFAULT = { lat: 30.6703, lng: 31.5895 }; /* مركز ههيا / صبيح */
 var orderLoc = null;   /* {lat, lng} chosen on the map for the delivery address */
 var driverLoc = null;  /* {lat, lng} chosen on the map for the driver location */
@@ -1079,10 +1079,9 @@ function openMap(target){
     var saved = target === "order" ? orderLoc : driverLoc;
     if (!lMap){
       lMap = L.map("leafletMap").setView([MAP_DEFAULT.lat, MAP_DEFAULT.lng], 13);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        maxZoom: 20,
-        subdomains: "abcd",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 18,
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom'
       }).addTo(lMap);
       lMap.on("click", function(e){ setPending(e.latlng.lat, e.latlng.lng); });
     }
@@ -1125,31 +1124,17 @@ $("mapConfirm").addEventListener("click", function(){
   if (!lMarker){ closeMap(); return; }
   var ll = lMarker.getLatLng();
   var lat = +ll.lat.toFixed(6), lng = +ll.lng.toFixed(6);
-  var btn = this;
-  btn.disabled = true;
-  mapStatus("جارٍ جلب العنوان…");
-  function apply(addressText){
-    btn.disabled = false;
-    var gUrl = "https://maps.google.com/?q=" + lat + "," + lng;
-    if (mapTarget === "order"){
-      orderLoc = { lat: lat, lng: lng };
-      $("oAddress").value = addressText;
-      var a = $("oMapLink"); a.href = gUrl; a.classList.remove("hidden");
-    } else {
-      driverLoc = { lat: lat, lng: lng };
-      $("dLocText").value = addressText;
-      var a2 = $("dMapLink"); a2.href = gUrl; a2.classList.remove("hidden");
-    }
-    closeMap();
+  var gUrl = "https://maps.google.com/?q=" + lat + "," + lng;
+  if (mapTarget === "order"){
+    orderLoc = { lat: lat, lng: lng };
+    if (!$("oAddress").value.trim()) $("oAddress").value = "موقع على الخريطة (" + lat + ", " + lng + ")";
+    var a = $("oMapLink"); a.href = gUrl; a.classList.remove("hidden");
+  } else {
+    driverLoc = { lat: lat, lng: lng };
+    if (!$("dLocText").value.trim()) $("dLocText").value = "موقع على الخريطة (" + lat + ", " + lng + ")";
+    var a2 = $("dMapLink"); a2.href = gUrl; a2.classList.remove("hidden");
   }
-  fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng + "&accept-language=ar")
-    .then(function(r){ if (!r.ok) throw new Error("geocode"); return r.json(); })
-    .then(function(j){
-      apply(j && j.display_name ? j.display_name : ("موقع على الخريطة (" + lat + ", " + lng + ")"));
-    })
-    .catch(function(){
-      apply("موقع على الخريطة (" + lat + ", " + lng + ")");
-    });
+  closeMap();
 });
 
 routeFromHash();
