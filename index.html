@@ -147,6 +147,20 @@ tr:last-child td{border:0}
 .counter b{display:block;font-size:34px;font-weight:700;color:var(--charcoal);line-height:1.2;font-variant-numeric:tabular-nums}
 .counter span{color:var(--muted);font-weight:600;font-size:15px}
 
+/* ===== Map picker ===== */
+.map-pick-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.map-link{font-size:15px;font-weight:700;color:var(--green-800)}
+.map-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px}
+.map-backdrop{position:absolute;inset:0;background:rgba(32,33,36,.55)}
+.map-dialog{position:relative;background:var(--cream);border:1px solid var(--charcoal);border-radius:12px;width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.map-head{background:var(--charcoal);color:var(--cream);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.map-head b{color:var(--lemon-500);font-size:19px}
+.map-close{background:transparent;border:0;color:var(--cream);font-size:26px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+#leafletMap{height:52vh;min-height:280px;width:100%;background:var(--neutral-100)}
+.map-foot{padding:12px 16px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.map-status{flex:1 1 100%;margin:0;font-size:15px;color:var(--muted);min-height:26px}
+.map-foot .btn{flex:1 1 130px}
+
 footer.site{background:var(--charcoal);color:var(--neutral-300);padding:28px 0 36px;margin-top:20px}
 footer.site .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 footer.site b{color:var(--cream)}
@@ -357,6 +371,10 @@ footer.site b{color:var(--cream)}
           <div class="field">
             <label for="oAddress">العنوان بالتفصيل</label>
             <textarea id="oAddress" style="min-height:64px" placeholder="الشارع، علامة مميزة، رقم البيت…"></textarea>
+            <div class="map-pick-row">
+              <button type="button" class="btn btn-navy btn-sm" data-map-open="order">📍 حدد من الخريطة</button>
+              <a class="map-link hidden" id="oMapLink" href="#" target="_blank" rel="noopener">عرض على خرائط جوجل</a>
+            </div>
           </div>
 
           <div class="card soft" style="margin:6px 0 16px">
@@ -484,6 +502,15 @@ footer.site b{color:var(--cream)}
               <label><input type="radio" name="dAvail" value="دوام جزئي"> دوام جزئي</label>
             </div>
             <input type="text" id="dTimes" placeholder="الأوقات المتاحة… مثال: من ٤ العصر لـ ١١ بالليل">
+          </div>
+
+          <div class="field">
+            <label for="dLocText">مكان تواجدك / منطقتك (اختياري)</label>
+            <input type="text" id="dLocText" placeholder="اكتب منطقتك أو حددها من الخريطة">
+            <div class="map-pick-row">
+              <button type="button" class="btn btn-navy btn-sm" data-map-open="driver">📍 حدد من الخريطة</button>
+              <a class="map-link hidden" id="dMapLink" href="#" target="_blank" rel="noopener">عرض على خرائط جوجل</a>
+            </div>
           </div>
 
           <div class="field">
@@ -639,6 +666,24 @@ footer.site b{color:var(--cream)}
   </div>
 </footer>
 
+<!-- ================= MAP PICKER MODAL ================= -->
+<div class="map-modal hidden" id="mapModal" role="dialog" aria-modal="true" aria-label="تحديد الموقع على الخريطة">
+  <div class="map-backdrop" id="mapBackdrop"></div>
+  <div class="map-dialog">
+    <div class="map-head">
+      <b>حدد الموقع على الخريطة</b>
+      <button type="button" class="map-close" id="mapClose" aria-label="إغلاق الخريطة">×</button>
+    </div>
+    <div id="leafletMap" dir="ltr"></div>
+    <div class="map-foot">
+      <p class="map-status" id="mapStatus" role="status"></p>
+      <button type="button" class="btn btn-ghost btn-sm" id="mapLocate">📍 مكاني الحالي</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="mapCancel">إلغاء</button>
+      <button type="button" class="btn btn-lime btn-sm" id="mapConfirm">تأكيد الموقع</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -783,13 +828,14 @@ $("orderForm").addEventListener("submit", function(e){
   lines.push("التليفون: " + phone);
   lines.push("المنطقة: " + area);
   if (address) lines.push("العنوان: " + address);
+  if (orderLoc) lines.push("موقع التوصيل على الخريطة: https://maps.google.com/?q=" + orderLoc.lat + "," + orderLoc.lng);
   lines.push("الوقت المناسب: " + whenText);
   if (orderCat === "صيدلية") lines.push("ملحوظة: الطلب فيه أدوية — هرفق صورة الوصفة السارية مع الرسالة.");
   lastOrderMsg = lines.join("\n");
 
   state.orders.push({
     type: orderType, cat: orderCat, details: details, qty: qty,
-    name: name, phone: phone, area: area, address: address,
+    name: name, phone: phone, area: area, address: address, loc: orderLoc,
     when: whenText, msg: lastOrderMsg
   });
 
@@ -803,6 +849,8 @@ $("orderCopy").addEventListener("click", function(){ copyText(lastOrderMsg, this
 $("orderDownload").addEventListener("click", function(){ downloadText(lastOrderMsg, "طلب-ليمون-دليفري.txt"); });
 $("newOrderBtn").addEventListener("click", function(){
   $("orderForm").reset();
+  orderLoc = null;
+  $("oMapLink").classList.add("hidden");
   setOrderType("طلب شراء"); orderCat = "";
   for (var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed","false");
   $("timeField").classList.add("hidden");
@@ -864,6 +912,7 @@ $("driverForm").addEventListener("submit", function(e){
   var licenseNo = $("dLicenseNo").value.trim();
   var avail = document.querySelector('input[name="dAvail"]:checked').value;
   var times = $("dTimes").value.trim();
+  var locText = $("dLocText").value.trim();
   var notes = $("dNotes").value.trim();
 
   var ok = true;
@@ -881,12 +930,14 @@ $("driverForm").addEventListener("submit", function(e){
   lines.push("الرخصة: " + license);
   if (licenseNo) lines.push("رقم الرخصة: " + licenseNo);
   lines.push("التوفر: " + avail + (times ? " — " + times : ""));
+  if (locText) lines.push("مكان التواجد: " + locText);
+  if (driverLoc) lines.push("موقع التواجد على الخريطة: https://maps.google.com/?q=" + driverLoc.lat + "," + driverLoc.lng);
   if (notes) lines.push("ملاحظات: " + notes);
   lastDriverMsg = lines.join("\n");
 
   state.drivers.push({
     name: name, phone: phone, vehicle: vehicle, area: area,
-    license: license, avail: avail, times: times, notes: notes, msg: lastDriverMsg
+    license: license, avail: avail, times: times, locText: locText, loc: driverLoc, notes: notes, msg: lastDriverMsg
   });
 
   $("driverMsg").textContent = lastDriverMsg;
@@ -900,6 +951,8 @@ $("driverCopy").addEventListener("click", function(){ copyText(lastDriverMsg, th
 $("driverDownload").addEventListener("click", function(){ downloadText(lastDriverMsg, "طلب-انضمام-مندوب.txt"); });
 $("newDriverBtn").addEventListener("click", function(){
   $("driverForm").reset();
+  driverLoc = null;
+  $("dMapLink").classList.add("hidden");
   driverHasLicensePhoto = false;
   $("licensePreviewImg").removeAttribute("src");
   $("licensePreview").classList.add("hidden");
@@ -969,6 +1022,121 @@ function renderAdminDash(){
     db.innerHTML = h2;
   }
 }
+
+/* ---------- Interactive map picker (Leaflet + OpenStreetMap, lazy-loaded on first open) ---------- */
+var MAP_DEFAULT = { lat: 30.6703, lng: 31.5895 }; /* مركز ههيا / صبيح */
+var orderLoc = null;   /* {lat, lng} chosen on the map for the delivery address */
+var driverLoc = null;  /* {lat, lng} chosen on the map for the driver location */
+var mapTarget = "order";
+var leafletReady = null;
+var lMap = null, lMarker = null;
+
+function loadLeaflet(){
+  if (leafletReady) return leafletReady;
+  leafletReady = new Promise(function(resolve, reject){
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(css);
+    var js = document.createElement("script");
+    js.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+    js.onload = function(){ resolve(); };
+    js.onerror = function(){ leafletReady = null; reject(new Error("leaflet load failed")); };
+    document.head.appendChild(js);
+  });
+  return leafletReady;
+}
+function mapStatus(msg){ $("mapStatus").textContent = msg || ""; }
+function setPending(lat, lng, zoom){
+  var ll = L.latLng(lat, lng);
+  if (!lMarker){
+    lMarker = L.marker(ll, { draggable: true }).addTo(lMap);
+  } else {
+    lMarker.setLatLng(ll);
+  }
+  lMap.setView(ll, zoom || lMap.getZoom());
+}
+function openMap(target){
+  mapTarget = target;
+  $("mapModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  mapStatus("جارٍ تحميل الخريطة…");
+  loadLeaflet().then(function(){
+    mapStatus("اسحب الدبوس أو دوس على أي نقطة في الخريطة لتحديد المكان.");
+    var saved = target === "order" ? orderLoc : driverLoc;
+    if (!lMap){
+      lMap = L.map("leafletMap").setView([MAP_DEFAULT.lat, MAP_DEFAULT.lng], 13);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(lMap);
+      lMap.on("click", function(e){ setPending(e.latlng.lat, e.latlng.lng); });
+    }
+    if (saved) setPending(saved.lat, saved.lng, 16);
+    else setPending(MAP_DEFAULT.lat, MAP_DEFAULT.lng, 13);
+    setTimeout(function(){ if (lMap) lMap.invalidateSize(); }, 80);
+  }).catch(function(){
+    mapStatus("تعذر تحميل الخريطة — تحقق من الاتصال بالإنترنت وحاول تاني.");
+  });
+}
+function closeMap(){
+  $("mapModal").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+var mapOpenBtns = document.querySelectorAll("[data-map-open]");
+for (var m=0;m<mapOpenBtns.length;m++){
+  mapOpenBtns[m].addEventListener("click", function(){ openMap(this.getAttribute("data-map-open")); });
+}
+$("mapClose").addEventListener("click", closeMap);
+$("mapCancel").addEventListener("click", closeMap);
+$("mapBackdrop").addEventListener("click", closeMap);
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !$("mapModal").classList.contains("hidden")) closeMap();
+});
+$("mapLocate").addEventListener("click", function(){
+  if (!navigator.geolocation){
+    mapStatus("المتصفح لا يدعم تحديد الموقع — حدد مكانك يدويًا على الخريطة.");
+    return;
+  }
+  mapStatus("جارٍ تحديد موقعك…");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    mapStatus("اسحب الدبوس أو دوس على أي نقطة في الخريطة لتحديد المكان.");
+    if (lMap) setPending(pos.coords.latitude, pos.coords.longitude, 16);
+  }, function(){
+    mapStatus("تعذر الوصول لموقعك — الخريطة على المكان الافتراضي، حدد مكانك يدويًا.");
+    if (lMap && lMarker) lMap.setView(lMarker.getLatLng(), 13);
+  }, { timeout: 10000 });
+});
+$("mapConfirm").addEventListener("click", function(){
+  if (!lMarker){ closeMap(); return; }
+  var ll = lMarker.getLatLng();
+  var lat = +ll.lat.toFixed(6), lng = +ll.lng.toFixed(6);
+  var btn = this;
+  btn.disabled = true;
+  mapStatus("جارٍ جلب العنوان…");
+  function apply(addressText){
+    btn.disabled = false;
+    var gUrl = "https://maps.google.com/?q=" + lat + "," + lng;
+    if (mapTarget === "order"){
+      orderLoc = { lat: lat, lng: lng };
+      $("oAddress").value = addressText;
+      var a = $("oMapLink"); a.href = gUrl; a.classList.remove("hidden");
+    } else {
+      driverLoc = { lat: lat, lng: lng };
+      $("dLocText").value = addressText;
+      var a2 = $("dMapLink"); a2.href = gUrl; a2.classList.remove("hidden");
+    }
+    closeMap();
+  }
+  fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng + "&accept-language=ar")
+    .then(function(r){ if (!r.ok) throw new Error("geocode"); return r.json(); })
+    .then(function(j){
+      apply(j && j.display_name ? j.display_name : ("موقع على الخريطة (" + lat + ", " + lng + ")"));
+    })
+    .catch(function(){
+      apply("موقع على الخريطة (" + lat + ", " + lng + ")");
+    });
+});
 
 routeFromHash();
 })();
