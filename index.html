@@ -163,6 +163,13 @@ tr:last-child td{border:0}
 .map-status{flex:1 1 100%;margin:0;font-size:15px;color:var(--muted);min-height:26px}
 .map-foot .btn{flex:1 1 130px}
 
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.svc-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);width:100%}
+.svc-card:hover{border-color:var(--charcoal)}
+.svc-card[aria-pressed="true"]{background:var(--lemon-100);border-color:var(--charcoal)}
+.svc-ic{width:64px;height:64px;border-radius:50%;background:var(--lemon-100);border:2px solid var(--lemon-500);display:grid;place-items:center;margin:0 auto 10px}
+.svc-card b{display:block;font-size:18px}
+.svc-card small{color:var(--muted);font-size:14px;line-height:1.6;display:block}
 footer.site{background:var(--charcoal);color:var(--neutral-300);padding:28px 0 36px;margin-top:20px}
 footer.site .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 footer.site b{color:var(--cream)}
@@ -224,6 +231,7 @@ footer.site b{color:var(--cream)}
   <div class="wrap">
     <button type="button" data-nav="home" aria-current="page">الرئيسية</button>
     <button type="button" data-nav="order">اطلب أي حاجة</button>
+    <button type="button" data-nav="services">خدماتنا</button>
     <button type="button" data-nav="myorders">طلباتي</button>
     <button type="button" data-nav="driver">سجّل كسائق</button>
     <button type="button" data-nav="prices">الأسعار والشروط</button>
@@ -276,6 +284,19 @@ footer.site b{color:var(--cream)}
         </div>
         <p style="margin:14px 0 0">أي طلب شراء من أي مكان، أو خدمة محتاج حد يعملها لك. اكتبها زي ما هي في دماغك، والفريق هيظبطها معاك على واتساب.</p>
         <p style="margin:10px 0 0"><button type="button" class="btn btn-blue btn-sm" data-nav="order">ابدأ طلبك</button></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec">خدماتنا</h2>
+      <p class="lead">ست خدمات في مكان واحد — اختر الخدمة واملأ طلبها، والسعر يُؤكد معاك على واتساب قبل التنفيذ.</p>
+      <div class="svc-grid">
+<button type="button" class="svc-card" data-service="stores" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 26l3-12h32l3 12"/><path d="M14 26a6 6 0 0 0 12 0 6 6 0 0 0 12 0 6 6 0 0 0 12 0"/><path d="M18 36v14h28V36"/><path d="M27 50V40h10v10"/></svg></span><b>المتاجر</b><small>طلباتك من أي محل أو مطعم أو صيدلية</small></button>
+<button type="button" class="svc-card" data-service="parcel" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8l20 10v28L32 56 12 46V18z"/><path d="M12 18l20 10 20-10"/><path d="M32 28v28"/></svg></span><b>توصيل طرد</b><small>نوصّل طردك داخل المدينة</small></button>
+<button type="button" class="svc-card" data-service="moving" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 44V22h26v22"/><path d="M32 30h12l8 8v6H32"/><circle cx="16" cy="48" r="5"/><circle cx="42" cy="48" r="5"/><path d="M6 48h5M21 48h16M47 48h7"/></svg></span><b>نقل أغراض</b><small>سيارة حوض تنقل أغراضك</small></button>
+<button type="button" class="svc-card" data-service="gas" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14h16"/><path d="M28 14v6M36 14v6"/><path d="M22 26c0-4 4-6 10-6s10 2 10 6v22a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z"/><path d="M22 36h20"/></svg></span><b>تعبئة أسطوانة غاز</b><small>نبدّل أو نعبّي الأسطوانة لحد البيت</small></button>
+<button type="button" class="svc-card" data-service="cards" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="16" width="48" height="32" rx="5"/><path d="M8 27h48"/><path d="M15 40h14"/></svg></span><b>بطاقات شحن</b><small>شحن رقمي فوري لأي بطاقة</small></button>
+<button type="button" class="svc-card" data-service="intercity" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 54V22l10-6v38"/><path d="M40 54V14l10 6v34"/><path d="M8 54h48"/><path d="M28 30h8M32 26l5 4-5 4"/></svg></span><b>توصيل بين المدن</b><small>طرود بين مدينة ومدينة</small></button>
       </div>
     </section>
 
@@ -415,6 +436,68 @@ footer.site b{color:var(--cream)}
           </div>
           <p class="note">دي حالة تجريبية للعرض بس. التأكيد الحقيقي والسعر النهائي بيتموا معاك على واتساب قبل الشراء أو التحضير.</p>
           <p style="margin:12px 0 0"><button type="button" class="btn btn-blue btn-sm" id="newOrderBtn">طلب جديد</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<div class="view" id="view-services">
+  <main class="wrap">
+    <section class="block">
+      <h2 class="sec">خدماتنا</h2>
+      <p class="lead">اختر الخدمة، املأ بياناتها، وفي الآخر هتجهز لك رسالة واتساب تبعتها بنفسك للمنصة. السعر يُؤكد معاك على واتساب قبل أي تنفيذ.</p>
+      <div class="svc-grid" id="svcGrid">
+<button type="button" class="svc-card" data-service="stores" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 26l3-12h32l3 12"/><path d="M14 26a6 6 0 0 0 12 0 6 6 0 0 0 12 0 6 6 0 0 0 12 0"/><path d="M18 36v14h28V36"/><path d="M27 50V40h10v10"/></svg></span><b>المتاجر</b><small>طلباتك من أي محل أو مطعم أو صيدلية</small></button>
+<button type="button" class="svc-card" data-service="parcel" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8l20 10v28L32 56 12 46V18z"/><path d="M12 18l20 10 20-10"/><path d="M32 28v28"/></svg></span><b>توصيل طرد</b><small>نوصّل طردك داخل المدينة</small></button>
+<button type="button" class="svc-card" data-service="moving" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 44V22h26v22"/><path d="M32 30h12l8 8v6H32"/><circle cx="16" cy="48" r="5"/><circle cx="42" cy="48" r="5"/><path d="M6 48h5M21 48h16M47 48h7"/></svg></span><b>نقل أغراض</b><small>سيارة حوض تنقل أغراضك</small></button>
+<button type="button" class="svc-card" data-service="gas" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14h16"/><path d="M28 14v6M36 14v6"/><path d="M22 26c0-4 4-6 10-6s10 2 10 6v22a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z"/><path d="M22 36h20"/></svg></span><b>تعبئة أسطوانة غاز</b><small>نبدّل أو نعبّي الأسطوانة لحد البيت</small></button>
+<button type="button" class="svc-card" data-service="cards" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="16" width="48" height="32" rx="5"/><path d="M8 27h48"/><path d="M15 40h14"/></svg></span><b>بطاقات شحن</b><small>شحن رقمي فوري لأي بطاقة</small></button>
+<button type="button" class="svc-card" data-service="intercity" aria-pressed="false"><span class="svc-ic"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#202124" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 54V22l10-6v38"/><path d="M40 54V14l10 6v34"/><path d="M8 54h48"/><path d="M28 30h8M32 26l5 4-5 4"/></svg></span><b>توصيل بين المدن</b><small>طرود بين مدينة ومدينة</small></button>
+      </div>
+
+      <form id="serviceForm" class="hidden" novalidate>
+        <div class="card">
+          <h2 class="sec" style="font-size:22px" id="svcTitle"></h2>
+          <p class="note" id="svcNote" style="margin:0 0 14px"></p>
+          <div id="svcFields"></div>
+          <div class="grid2">
+            <div class="field" id="fsName">
+              <label for="sName">الاسم <span class="req">*</span></label>
+              <input type="text" id="sName" autocomplete="name" placeholder="اسمك">
+              <span class="err">اكتب اسمك.</span>
+            </div>
+            <div class="field" id="fsPhone">
+              <label for="sPhone">رقم التليفون <span class="req">*</span></label>
+              <input type="tel" id="sPhone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx">
+              <span class="err">اكتب رقم موبايل مصري صحيح (١١ رقم بيبدأ بـ 01).</span>
+            </div>
+          </div>
+          <div class="card soft" style="margin:6px 0 16px">
+            <b>مهم:</b> الاستمارة دي مش بتبعت الطلب لوحدها. في الخطوة الجاية هتجهز لك رسالة واتساب، وإنت اللي تبعتها بنفسك للمنصة، والسعر يُؤكد معاك قبل التنفيذ.
+          </div>
+          <button type="submit" class="btn btn-blue" style="width:100%">جهّز الطلب</button>
+        </div>
+      </form>
+
+      <div id="serviceConfirm" class="hidden">
+        <div class="confirm-head">
+          <h3>طلبك جاهز للإرسال</h3>
+          <p>الطلب بيتبعت منك إنت على واتساب — المنصة مش بتستلمه تلقائيًا. دوس الزر الأخضر وابعت الرسالة زي ما هي.</p>
+        </div>
+        <div class="card">
+          <p style="margin:0 0 8px"><b>نص الرسالة:</b></p>
+          <div class="msgbox" id="serviceMsg"></div>
+          <div style="margin-top:14px">
+            <a class="btn btn-wa" id="serviceWaBtn" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-ghost btn-sm" id="serviceCopy">نسخ الرسالة</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="serviceDownload">تحميل الرسالة</button>
+            <button type="button" class="btn btn-navy btn-sm" data-nav="myorders">شوف طلباتي</button>
+          </div>
+          <p style="margin:14px 0 0"><button type="button" class="btn btn-blue btn-sm" id="newServiceBtn">طلب خدمة تانية</button></p>
         </div>
       </div>
     </section>
@@ -567,6 +650,7 @@ footer.site b{color:var(--cream)}
           <li><b>الدفع نقدًا عند الاستلام.</b> بتدفع لما طلبك يوصلك.</li>
           <li><b>سعر الأغراض أو الخدمة نفسها</b> بيتم تأكيده معاك على واتساب قبل الشراء أو التحضير — مش هنتشري ولا نجهز أي حاجة قبل ما توافق على السعر.</li>
           <li><b>التغطية الحالية:</b> قرية صبيح وههيا. الزقازيق قريبًا.</li>
+          <li><b>خدماتنا:</b> المتاجر وتوصيل الطرد داخل المدينة وتعبئة أسطوانة الغاز برسم توصيل 30 ج داخل صبيح وههيا. نقل الأغراض والتوصيل بين المدن وبطاقات الشحن أسعارها تُؤكد معاك على واتساب قبل التنفيذ.</li>
         </ol>
       </div>
 
@@ -889,6 +973,124 @@ function renderMyOrders(){
   }
   box.innerHTML = html;
 }
+
+
+/* ---------- Services (six services) ---------- */
+var SERVICES = {
+  parcel: { title:"توصيل طرد داخل المدينة",
+    note:"رسم التوصيل 30 ج داخل صبيح وههيا، والدفع نقدًا عند الاستلام.",
+    fields:[
+      {id:"from", label:"منين هنستلم الطرد؟", ph:"العنوان أو المكان اللي هنستلم منه", req:true},
+      {id:"to", label:"هنوصّله فين؟", ph:"عنوان التسليم بالتفصيل", req:true},
+      {id:"desc", label:"وصف الطرد", ph:"إيه اللي جواه؟ حجمه تقريبًا؟", req:true, area:true}
+    ]},
+  moving: { title:"نقل أغراض — سيارة حوض",
+    note:"سعر النقل يُؤكد معاك على واتساب حسب الأغراض والمسافة قبل التنفيذ.",
+    fields:[
+      {id:"items", label:"نوع الأغراض", ph:"مثال: كنبة وتلاجة وكراسي", req:true, area:true},
+      {id:"from", label:"منين هننقل؟", ph:"عنوان الاستلام", req:true},
+      {id:"to", label:"هننقل لفين؟", ph:"عنوان التسليم", req:true},
+      {id:"notes", label:"ملاحظات", ph:"دور كام؟ فيه أسانسير؟ أي حاجة تانية", req:false}
+    ]},
+  gas: { title:"تعبئة أسطوانة غاز",
+    note:"رسم التوصيل 30 ج داخل صبيح وههيا، وسعر التعبئة يُؤكد معاك على واتساب. الدفع نقدًا عند الاستلام.",
+    fields:[
+      {id:"count", label:"عدد الأسطوانات", ph:"مثال: 1", req:true, type:"number"},
+      {id:"address", label:"العنوان بالتفصيل", ph:"الشارع، علامة مميزة، رقم البيت…", req:true, area:true}
+    ]},
+  cards: { title:"بطاقات شحن رقمية",
+    note:"سعر البطاقة يُؤكد معاك على واتساب قبل الشحن، والدفع نقدًا أو بالطريقة اللي تتفقوا عليها على واتساب.",
+    fields:[
+      {id:"cardType", label:"نوع البطاقة", ph:"مثال: شحن رصيد، باقة إنترنت، بطاقة ألعاب…", req:true},
+      {id:"denom", label:"الفئة / القيمة", ph:"مثال: 50 ج", req:true},
+      {id:"mobile", label:"رقم الموبايل اللي هيتشحن", ph:"01xxxxxxxxx", req:true, phone:true}
+    ]},
+  intercity: { title:"توصيل بين المدن",
+    note:"سعر التوصيل بين المدن يُؤكد معاك على واتساب حسب المدينتين والطرد قبل التنفيذ.",
+    fields:[
+      {id:"fromCity", label:"مدينة الاستلام", ph:"هنستلم الطرد من مدينة إيه؟", req:true},
+      {id:"toCity", label:"مدينة التسليم", ph:"هنسلّمه في مدينة إيه؟", req:true},
+      {id:"desc", label:"وصف الطرد", ph:"إيه اللي جواه؟ حجمه تقريبًا؟", req:true, area:true}
+    ]}
+};
+var currentService = null;
+var lastServiceMsg = "";
+function selectService(key){
+  if (key === "stores"){ setOrderType("طلب شراء"); showView("order"); return; }
+  currentService = key;
+  var svc = SERVICES[key];
+  var cards = document.querySelectorAll("[data-service]");
+  for (var i=0;i<cards.length;i++) cards[i].setAttribute("aria-pressed", cards[i].getAttribute("data-service") === key ? "true" : "false");
+  $("svcTitle").textContent = svc.title;
+  $("svcNote").textContent = svc.note;
+  var html = "";
+  for (var f=0;f<svc.fields.length;f++){
+    var fd = svc.fields[f];
+    html += '<div class="field" id="fs_' + fd.id + '"><label for="s_' + fd.id + '">' + esc(fd.label) + (fd.req ? ' <span class="req">*</span>' : '') + '</label>';
+    if (fd.area) html += '<textarea id="s_' + fd.id + '" style="min-height:72px" placeholder="' + esc(fd.ph) + '"></textarea>';
+    else html += '<input type="' + (fd.type || (fd.phone ? "tel" : "text")) + '" id="s_' + fd.id + '"' + (fd.phone ? ' inputmode="tel" dir="ltr" style="text-align:right"' : '') + (fd.type === "number" ? ' min="1" inputmode="numeric"' : '') + ' placeholder="' + esc(fd.ph) + '">';
+    html += '<span class="err">' + (fd.phone ? "اكتب رقم موبايل مصري صحيح (١١ رقم بيبدأ بـ 01)." : "الحقل ده مطلوب.") + '</span></div>';
+  }
+  $("svcFields").innerHTML = html;
+  $("serviceConfirm").classList.add("hidden");
+  $("serviceForm").classList.remove("hidden");
+  showView("services");
+  var first = svc.fields.length ? $("s_" + svc.fields[0].id) : null;
+  if (first) first.focus();
+}
+var svcCards = document.querySelectorAll("[data-service]");
+for (var sc=0;sc<svcCards.length;sc++){
+  svcCards[sc].addEventListener("click", function(){ selectService(this.getAttribute("data-service")); });
+}
+$("serviceForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (!currentService) return;
+  var svc = SERVICES[currentService];
+  var name = $("sName").value.trim();
+  var phone = validPhone($("sPhone").value);
+  var ok = true, values = {};
+  for (var f=0;f<svc.fields.length;f++){
+    var fd = svc.fields[f];
+    var v = $("s_" + fd.id).value.trim();
+    if (fd.phone && v){ var pv = validPhone(v); if (!pv){ setInvalid("fs_" + fd.id, true); ok = false; } else { setInvalid("fs_" + fd.id, false); v = pv; } }
+    else { setInvalid("fs_" + fd.id, fd.req && !v); if (fd.req && !v) ok = false; }
+    values[fd.id] = v;
+  }
+  setInvalid("fsName", !name); if (!name) ok = false;
+  setInvalid("fsPhone", !phone); if (!phone) ok = false;
+  if (!ok) return;
+
+  var lines = [];
+  lines.push("طلب خدمة — ليمون دليفري");
+  lines.push("الخدمة: " + svc.title);
+  for (var g=0;g<svc.fields.length;g++){
+    var gd = svc.fields[g];
+    if (values[gd.id]) lines.push(gd.label + ": " + values[gd.id]);
+  }
+  lines.push("الاسم: " + name);
+  lines.push("التليفون: " + phone);
+  lastServiceMsg = lines.join("\n");
+
+  state.orders.push({
+    type: svc.title, cat: "خدماتنا",
+    details: svc.fields.map(function(fd){ return values[fd.id] ? fd.label + ": " + values[fd.id] : ""; }).filter(Boolean).join(" · "),
+    qty: "", name: name, phone: phone,
+    area: values.to || values.toCity || values.address || "",
+    address: "", loc: null, when: "دلوقتي", msg: lastServiceMsg
+  });
+
+  $("serviceMsg").textContent = lastServiceMsg;
+  $("serviceWaBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastServiceMsg);
+  $("serviceForm").classList.add("hidden");
+  $("serviceConfirm").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+$("serviceCopy").addEventListener("click", function(){ copyText(lastServiceMsg, this); });
+$("serviceDownload").addEventListener("click", function(){ downloadText(lastServiceMsg, "طلب-خدمة-ليمون-دليفري.txt"); });
+$("newServiceBtn").addEventListener("click", function(){
+  $("serviceConfirm").classList.add("hidden");
+  if (currentService) selectService(currentService);
+});
 
 /* ---------- Driver form ---------- */
 var lastDriverMsg = "";
