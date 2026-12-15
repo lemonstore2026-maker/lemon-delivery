@@ -1,0 +1,34 @@
+/* LEMON 2027 — central icon library styles. One approved icon per function, all panels. */
+:root{
+  --lemon-lime:#C8F169; --lemon-deep:#153D32; --lemon-green:#4D9B69;
+  --lemon-cream:#F7F5E9; --lemon-yellow:#F4C94E; --lemon-ink:#202823;
+  --lemon-icon:var(--lemon-deep);
+  --lemon-icon-hover:var(--lemon-green);
+  --lemon-icon-active:var(--lemon-deep);
+  --lemon-icon-disabled:#9aa79e;
+  --lemon-icon-duo:var(--lemon-lime);      /* duotone fill */
+  --lemon-icon-accent:var(--lemon-yellow); /* duotone/filled accent */
+}
+.lemon-icon{width:24px;height:24px;flex:none;display:inline-block;vertical-align:middle;
+  color:var(--lemon-icon);fill:none;stroke-linecap:round;stroke-linejoin:round;
+  transition:color .15s ease,transform .15s ease}
+.lemon-icon--16{width:16px;height:16px}.lemon-icon--20{width:20px;height:20px}
+.lemon-icon--24{width:24px;height:24px}.lemon-icon--32{width:32px;height:32px}
+.lemon-icon--48{width:48px;height:48px}.lemon-icon--64{width:64px;height:64px}
+/* states */
+button:hover .lemon-icon,a:hover .lemon-icon,.lemon-icon:hover{color:var(--lemon-icon-hover)}
+button:active .lemon-icon,.lemon-icon.is-active,[aria-pressed="true"] .lemon-icon{color:var(--lemon-icon-active)}
+button:disabled .lemon-icon,.lemon-icon.is-disabled,[aria-disabled="true"] .lemon-icon{
+  color:var(--lemon-icon-disabled);opacity:.55;pointer-events:none}
+/* on dark / deep-green surfaces */
+.lemon-icon--on-dark,.dark .lemon-icon,[data-theme="dark"] .lemon-icon{--lemon-icon:var(--lemon-cream);
+  --lemon-icon-hover:var(--lemon-lime);--lemon-icon-active:var(--lemon-lime);
+  --lemon-icon-disabled:#5f7268;color:var(--lemon-icon)}
+/* on lime chips */
+.lemon-icon--on-lime{--lemon-icon:var(--lemon-deep);color:var(--lemon-deep)}
+/* drag & drop (later phase, hooks ready) */
+.lemon-icon[draggable="true"]{cursor:grab}
+.lemon-icon[draggable="true"]:active{cursor:grabbing}
+.lemon-dropzone{border:2px dashed var(--lemon-green);border-radius:16px}
+.lemon-dropzone.is-over{background:color-mix(in srgb,var(--lemon-lime) 35%,transparent)}
+@media (prefers-reduced-motion:reduce){.lemon-icon{transition:none}}
