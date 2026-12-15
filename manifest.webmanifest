@@ -1,5 +1,5 @@
 {
-  "background_color": "#FFFBEA",
+  "background_color": "#F7F5E9",
   "dir": "rtl",
   "display": "standalone",
   "icons": [
@@ -28,6 +28,6 @@
   "scope": "./",
   "short_name": "ليمون دليفري",
   "start_url": "./index.html",
-  "theme_color": "#202124",
+  "theme_color": "#153D32",
   "id": "./index.html"
 }
